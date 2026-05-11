@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container text-center py-5">
+    <div class="jumbotron shadow-lg p-5 mb-4 bg-light rounded border-top border-4 border-primary">
+        <h1 class="display-4 fw-bold text-primary">Bienvenue sur ElectroStock</h1>
+        <p class="lead mt-3">Votre solution intelligente pour la gestion et l'analyse énergétique de votre parc électroménager.</p>
+        <hr class="my-4">
+        <p>Identifiez les appareils énergivores et optimisez votre consommation en un clic.</p>
+        <div class="mt-4">
+            <a class="btn btn-primary btn-lg shadow-sm" href="{% url 'liste_appareils' %}" role="button">Consulter le Catalogue</a>
+            <a class="btn btn-outline-danger btn-sm ms-2" href="{% url 'appareils_energivores' %}">Analyse Énergétique</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

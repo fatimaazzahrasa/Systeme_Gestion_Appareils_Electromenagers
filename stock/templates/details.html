@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="row">
+        <div class="col-md-10 mx-auto">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="text-primary fw-bold">Fiche Technique détaillée</h2>
+                <a href="/liste_appareils/" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left"></i> Retour au Catalogue
+                </a>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card shadow-sm h-100 border-0">
+                        <div class="card-header bg-dark text-white">
+                            <h5 class="mb-0">Informations de l'Appareil</h5>
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <th class="text-muted" style="width: 40%;">Nom :</th>
+                                    <td class="fw-bold">{{ appareil.nom }}</td>
+                                </tr>
+                                <tr>
+                                    <th class="text-muted">Famille :</th>
+                                    <td><span class="badge bg-info text-dark">{{ appareil.type_appareil.libelle }}</span></td>
+                                </tr>
+                                <tr>
+                                    <th class="text-muted">Consommation :</th>
+                                    <td>{{ appareil.consommation }} Watts</td>
+                                </tr>
+                                <tr>
+                                    <th class="text-muted">Classe Énergétique:</th>
+                                    <td>
+                                        <span class="badge {% if appareil.classe_energetique == 'A+++' %}bg-success{% elif appareil.classe_energetique in 'CD' %}bg-danger{% else %}bg-warning{% endif %}">
+                                            {{ appareil.classe_energetique }}
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th class="text-muted">Date Fab. :</th>
+                                    <td>{{ appareil.date_fabrication|date:"d M Y" }}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card shadow-sm h-100 border-0">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Informations Constructeur</h5>
+                        </div>
+                        <div class="card-body text-center">
+                            <h3 class="fw-bold text-primary mb-3">{{ appareil.marque.nom_marque }}</h3>
+                            <hr>
+                            <p class="mb-2">
+                                <strong>📍 Pays du Siège :</strong><br>
+                                {{ appareil.marque.pays_siege }}
+                            </p>
+                            <p class="mb-3">
+                                <strong>🌐 Support Technique :</strong><br>
+                                <a href="http://{{ appareil.marque.site_web_support }}" target="_blank">
+                                     {{ appareil.marque.site_web_support }}
+                                </a>
+                            </p>
+                            <div class="alert alert-light border small">
+                                <i class="fas fa-info-circle"></i> Cet appareil est sous garantie de maintenance selon les normes de la marque.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4 text-center">
+                <p class="text-muted small">
+                    ID d'archivage : #{{ appareil.id }}00{{ appareil.pk }} | 
+                    Généré par ElectroStock SAV system
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

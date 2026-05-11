@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4">📋 Gestion du Parc Électroménager</h2>
+
+<div class="card bg-light mb-4 shadow-sm">
+    <div class="card-body">
+        <form method="GET" action="" class="row g-3">
+            <div class="col-md-3">
+                <input type="text" name="q" class="form-control" placeholder="Nom de l'appareil..." value="{{ query|default:'' }}">
+            </div>
+
+            <div class="col-md-2">
+                <select name="marque" class="form-select">
+                    <option value="">Toutes les marques</option>
+                    {% for m in marques %}
+                    <option value="{{ m.id }}">{{ m.nom_marque }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <select name="type" class="form-select">
+                    <option value="">Tous les types</option>
+                    {% for t in types %}
+                    <option value="{{ t.id }}">{{ t.libelle }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <select name="classe" class="form-select">
+                    <option value="">Toutes les classes</option>
+                    {% for c in classes_energie %}
+                    <option value="{{ c }}">{{ c }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary w-100">Filtrer</button>
+                <a href="{% url 'liste_appareils' %}" class="btn btn-outline-secondary">Réinitialiser</a>
+            </div>
+        </form>
+    </div>
+</div>
+    <table class="table table-bordered table-hover">
+        
+        <tr>
+            <th>Nom de l'Appareil</th>
+            <th>Type</th>
+            <th>Marque</th>
+            <th>Consommation </th>
+            <th>Classe Énergétique</th>
+            <th>Âge </th>
+            <th>Date de Fabrication</th>
+        </tr>
+        
+        
+        {% for app in appareils %}
+        <tr>
+            <td>
+                <a href="/appareil/{{ app.id }}/" >
+                    <div class="fw-bold text-primary">{{ app.nom }}</div>
+                </a>    
+            </td>
+            <td>{{ app.type_appareil.libelle }}</td>
+            <td>
+            {{ app.marque.nom_marque }}
+            </td>
+            
+            <td>{{ app.consommation }} Wh</td>
+            <td class="text-center">
+                    {% with cons=app.classe_energetique|upper %}
+                        {% if cons == "A+++" or cons == "A++" or cons == "A+" %}
+                            <span class="badge" style="background-color: #198754; color: white; padding: 5px 12px; border-radius: 12px;">{{ app.classe_energetique }}</span>
+                        {% elif cons == "A" %}
+                            <span class="badge" style="background-color: #0dcaf0; color: white; padding: 5px 12px; border-radius: 12px;">{{ app.classe_energetique }}</span>
+                        {% elif cons == "B" %}
+                            <span class="badge text-dark" style="background-color: #ffc107; padding: 5px 12px; border-radius: 12px;">{{ app.classe_energetique }}</span>
+                        {% else %}
+                            <span class="badge" style="background-color: #dc3545; color: white; padding: 5px 12px; border-radius: 12px;">{{ app.classe_energetique }}</span>
+                        {% endif %}
+                    {% endwith %}
+            </td>
+            <td class="text-center">
+                <span class="badge bg-secondary">
+                    {{ app.calculer_age }} ans
+                </span>
+            </td>
+            <td>{{ app.date_fabrication|date:"d/m/Y" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7" class="text-center py-4 text-muted">
+                Aucun appareil trouvé dans la base de données.
+            </td>
+        </tr>
+        {% endfor %}
+        
+    </table>
+     
+    
+
+
+{% endblock %}
